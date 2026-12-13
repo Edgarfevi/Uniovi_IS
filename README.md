@@ -51,6 +51,29 @@ python -m src.cofas_twin.run_twin --fuente cofas
 
 **3. Dashboard:**
 
+La aplicación tiene navegación lateral entre la proyección, la comparativa histórica,
+los estados observados de cubetas, el asistente de datos y las rutas de
+furgonetas/farmacias. Las páginas operativas y el asistente consultan `BD/cofas_sim.duckdb`
+en modo de solo lectura. Esa base no se
+incluye en Git; genérala primero desde la raíz del repositorio:
+
+```
+python BD/generar_datos.py --salida BD/cofas_sim.duckdb
+```
+
+Los datos de `BD` son simulados. La base no registra eventos diferenciados para las
+fases de preparación y muelle de carga, ni posiciones GPS en tiempo real; el dashboard
+señala esas limitaciones en vez de inventar estados o ubicaciones.
+En la vista de flota, el control horario mueve el marcador por una interpolación en
+línea recta entre coordenadas aproximadas de farmacias; no representa GPS ni rutas
+reales por carretera. Fuera de esos tramos no hay coordenadas del almacén para ubicar
+la furgoneta. El mapa base requiere conexión a las teselas de CARTO/OpenStreetMap.
+
+El asistente funciona en modo local para consultas frecuentes. Para respuestas libres
+con un modelo compatible con OpenAI, configura `OPENAI_API_KEY` y `OPENAI_MODEL` en el
+entorno donde se ejecuta Streamlit; `OPENAI_BASE_URL` es opcional. No incluyas claves
+en el repositorio ni en mensajes.
+
 ```
 streamlit run src/cofas_twin/dashboard/app.py
 ```
@@ -87,10 +110,11 @@ src/cofas_twin/
   config.py           lectura y validación de los YAML
   scheme.py           esquema de las seis tablas (contrato entre generador, adaptadores y modelo)
   generation/         generador sintético: maestros, demanda, pedidos, ciclo, ruido, exportación
-  data/               adaptadores: synthetic_adapter.py y cofas_adapter.py (esqueleto)
+  data/               adaptadores sintéticos/COFAS y lectura de la BD DuckDB de operaciones
   model/              reconstrucción de estados, estimación, balance, Monte Carlo, escenarios, métricas
   validation/         coherencia, backtest y comparación con los anclajes del reto
-  dashboard/app.py    dashboard
+  dashboard/app.py    navegación Streamlit multipágina
+  dashboard/pages/    proyección, comparativa, estados, asistente y flota/farmacias
   run_twin.py         ejecución de principio a fin
 tests/                pruebas automáticas
 ```

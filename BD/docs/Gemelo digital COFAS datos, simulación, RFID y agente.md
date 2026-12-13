@@ -137,13 +137,18 @@ Las inesperadas son un detector de fusiones que hoy no tenemos: si una cubeta de
 
 El agente no vigila los datos: responde preguntas y explica incidencias usando consultas cerradas sobre la base de datos, siempre indicando si la cifra es real, derivada o simulada.
 
-**Lo que hay que crear**
+**Implementado en el dashboard Streamlit**
 
-- Un diccionario de definiciones (qué es cubeta en reparto, parada pendiente, incidencia, faltar o sobrar).
-- Herramientas cerradas: consultas parametrizadas sobre las tablas (cubetas ahora, paradas sin visita, escenario de flota, desajustes de voz).
-- Un monitor con reglas que dispara el agente solo cuando salta algo.
-- Las instrucciones del agente y un canal de alertas.
-- Un registro de todo lo que hace y un conjunto de preguntas con respuesta conocida para evaluarlo.
+- El asistente de datos consulta estados de cubetas, escenarios, farmacias y furgonetas mediante herramientas fijas de solo lectura.
+- No permite SQL libre ni consulta `asignacion_cubeta` o columnas `v_`.
+- Funciona con respuestas locales para preguntas frecuentes; para lenguaje natural usa un proveedor compatible con OpenAI configurado fuera del repositorio mediante variables de entorno.
+- El dashboard etiqueta la información como simulada y distingue lecturas RFID de métricas derivadas.
+
+**Pendiente para una puesta en producción**
+
+- Confirmar qué proveedor de IA está aprobado para procesar los datos.
+- Crear el monitor de incidencias, el canal de alertas y el registro de actividad.
+- Preparar un conjunto de preguntas con respuesta conocida para evaluar el agente.
 
 **Cómo funciona**
 
