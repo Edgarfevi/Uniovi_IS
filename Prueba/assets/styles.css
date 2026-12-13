@@ -1,0 +1,44 @@
+.stApp {
+    background:
+        radial-gradient(ellipse at 12% 0%, rgba(59, 130, 246, 0.10), transparent 34%),
+        #0E1117;
+}
+
+[data-testid="stVerticalBlockBorderWrapper"],
+[data-testid="stMetric"],
+.kpi-card {
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    background: rgba(22, 27, 34, 0.78);
+}
+
+[data-testid="stMetric"] {
+    padding: 1rem 1.15rem;
+}
+
+[data-testid="stChatMessage"] {
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 0.85rem 1rem;
+    margin-bottom: 0.75rem;
+    background: rgba(22, 27, 34, 0.72);
+}
+
+[data-testid="stChatMessage"]:has([data-testid="chatAvatarIcon-user"]) {
+    background: rgba(59, 130, 246, 0.12);
+    border-color: rgba(59, 130, 246, 0.22);
+}
+
+#MainMenu,
+footer {
+    visibility: hidden;
+}
+
+[data-testid="stSidebar"] {
+    border-right: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+div[data-testid="stButton"] > button[kind="primary"] {
+    border-radius: 10px;
+    font-weight: 600;
+}
